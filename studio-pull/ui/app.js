@@ -912,13 +912,13 @@
         const nameSpan = document.createElement('span');
         nameSpan.className = 'session-name';
         nameSpan.textContent = s.name;
-        const metaSpan = document.createElement('span');
-        metaSpan.className = 'session-meta';
-        const localEl = document.createElement('span');
+        const chipsEl = document.createElement('div');
+        chipsEl.className = 'session-meta-chips';
+        const localEl = document.createElement('div');
         localEl.className = 'session-local';
 
         sessionBody.appendChild(nameSpan);
-        sessionBody.appendChild(metaSpan);
+        sessionBody.appendChild(chipsEl);
         sessionBody.appendChild(localEl);
 
         const actions = document.createElement('div');
@@ -940,66 +940,58 @@
         row.appendChild(actions);
         row.appendChild(previewLabel);
 
-        const bits = [];
+        const addChip = (label) => {
+          if (!label) return;
+          const span = document.createElement('span');
+          span.className = 'meta-chip';
+          span.textContent = label;
+          chipsEl.appendChild(span);
+        };
+
         if (s.batch && s.fileCount != null) {
-          bits.push(t('sessions.filesMeta', { count: s.fileCount, total: s.totalLabel || '' }));
-        }
-        if (s.since && s.until) {
-          bits.push(t('sessions.day', { date: String(s.since).slice(0, 10) }));
-        } else {
-          const whenRaw = s.lastActivity || s.modifiedTime || s.createdTime;
-          bits.push(
-            whenRaw
-              ? t('sessions.activity', { when: formatDateTime(whenRaw) })
-              : t('common.emDash')
+          addChip(
+            t('sessions.filesMeta', { count: s.fileCount, total: s.totalLabel || '' })
           );
         }
-        if (s.token) bits.push(t('sessions.tokenRef', { token: s.token }));
-        if (s.lastSyncedAt) {
-          bits.push(t('sessions.syncAt', { when: formatDateTime(s.lastSyncedAt) }));
+        if (s.since && s.until) {
+          addChip(t('sessions.day', { date: String(s.since).slice(0, 10) }));
+        } else {
+          const whenRaw = s.lastActivity || s.modifiedTime || s.createdTime;
+          if (whenRaw) addChip(formatDateTime(whenRaw));
         }
-        if (s.fromClientCount > 0) {
-          bits.push(t('sessions.uploadsCount', { count: s.fromClientCount }));
-        }
+        if (s.token) addChip(String(s.token));
         const reasons = s.syncReasons || {};
-        if (reasons.fromClientPending) bits.push(t('sessions.flagUploads'));
-        if (reasons.studioRemoteNewer) bits.push(t('sessions.flagDriveChanges'));
-        metaSpan.textContent = bits.join(' · ');
         if (s.syncStatus === 'out_of_sync') {
           row.classList.add('session-out-of-sync');
         }
 
         const syncPath = projectFolderPath(s);
         if (syncPath) {
-          const chips = [];
-          if (reasons.fromClientPending) {
-            chips.push(t('sessions.chipUploads'));
-          }
-          if (reasons.studioRemoteNewer) {
-            chips.push(t('sessions.chipDrive'));
-          }
-          const syncLabel = chips.length
-            ? chips.join(' · ')
-            : s.lastSyncedAt
-              ? t('sessions.syncedAt', { when: formatDateTime(s.lastSyncedAt) })
-              : t('sessions.notSyncedYet');
-          localEl.innerHTML = '';
           const pathLine = document.createElement('div');
+          pathLine.className = 'session-path';
+          pathLine.title = syncPath;
           pathLine.textContent = syncPath;
           localEl.appendChild(pathLine);
           const statusLine = document.createElement('div');
           statusLine.className = 'session-sync-status';
-          if (chips.length) {
-            for (const chip of chips) {
-              const span = document.createElement('span');
-              span.className = 'oos-chip';
-              span.textContent = chip;
-              statusLine.appendChild(span);
-            }
-          } else {
+          if (reasons.fromClientPending) {
+            const span = document.createElement('span');
+            span.className = 'oos-chip';
+            span.textContent = t('sessions.chipUploads');
+            statusLine.appendChild(span);
+          }
+          if (reasons.studioRemoteNewer) {
+            const span = document.createElement('span');
+            span.className = 'oos-chip';
+            span.textContent = t('sessions.chipDrive');
+            statusLine.appendChild(span);
+          }
+          if (!statusLine.childNodes.length) {
             const chip = document.createElement('span');
             chip.className = s.lastSyncedAt ? 'sync-chip' : 'sync-chip pending';
-            chip.textContent = syncLabel;
+            chip.textContent = s.lastSyncedAt
+              ? t('sessions.syncedAt', { when: formatDateTime(s.lastSyncedAt) })
+              : t('sessions.notSyncedYet');
             statusLine.appendChild(chip);
           }
           localEl.appendChild(statusLine);
@@ -1008,9 +1000,6 @@
             warn.className = 'session-nested-warn';
             warn.textContent = s.nestedWarning;
             localEl.appendChild(warn);
-          }
-          if (s.syncStatus === 'out_of_sync' || s.nestedWarning) {
-            localEl.style.color = 'var(--warn)';
           }
         } else {
           const expected = expectedPullPath(s);
@@ -1920,6 +1909,11 @@
   btnCancel.addEventListener('click', cancelPull);
   destEl.addEventListener('input', onDestTyped);
   destEl.addEventListener('change', onDestCommitted);
+  $('btn-preview')?.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+  });
+
   $('btn-tokens-refresh').addEventListener('click', loadTokens);
   $('btn-clients-refresh').addEventListener('click', loadClientsHub);
 

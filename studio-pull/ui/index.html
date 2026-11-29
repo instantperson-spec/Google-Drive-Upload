@@ -59,45 +59,38 @@
       <button type="button" class="tab" data-tab="clients" data-i18n="tabs.clients">Clients</button>
     </nav>
 
-    <div id="panel-pull" class="panel">
-      <section class="card">
+    <div id="panel-pull" class="panel panel-pull">
+      <section class="card card-step">
+        <div class="step-label"><span class="step-num">1</span> <span data-i18n="sessions.stepLabel">Choose sessions</span></div>
         <div class="row">
           <div class="section-title-row">
             <h2 data-i18n="sessions.title">Sessions on Drive</h2>
             <span id="sessions-count" class="section-count hidden"></span>
           </div>
         </div>
-        <p class="hint" data-i18n-html="sessions.hintHtml">Download → Sync → Send link.</p>
+        <p class="hint hint-strong" data-i18n="sessions.hintShort">Zaznacz sesję → potem folder → Download.</p>
         <div id="sessions" class="sessions" data-i18n="sessions.loading">Loading…</div>
       </section>
 
-      <section class="card">
-        <div class="row">
-          <h2 data-i18n="preview.title">File preview</h2>
-          <button type="button" id="btn-preview" class="btn secondary" disabled data-i18n="preview.show">Show files</button>
-        </div>
-        <div id="preview-meta" class="muted" data-i18n="preview.hint">Select a session and click “Show files”.</div>
-        <div id="preview" class="preview hidden"></div>
-      </section>
-
-      <section class="card">
-        <h2 data-i18n="dest.title">Project folder (download = sync)</h2>
-        <p class="hint" data-i18n-html="dest.hintHtml">Only <code>/Volumes/…</code>.</p>
-        <div class="row">
+      <section class="card card-step">
+        <div class="step-label"><span class="step-num">2</span> <span data-i18n="dest.stepLabel">Project folder</span></div>
+        <h2 data-i18n="dest.titleShort">Where to download</h2>
+        <p class="hint hint-strong" data-i18n-html="dest.hintShort">Tylko dysk <code>/Volumes/…</code>.</p>
+        <div class="row dest-row">
           <input id="dest" type="text" data-i18n-placeholder="dest.placeholder" placeholder="/Volumes/ENV/Projects" spellcheck="false" />
           <button type="button" id="btn-pick" class="btn secondary" data-i18n="dest.pick">Choose folder…</button>
         </div>
         <p id="dest-error" class="error hidden"></p>
 
-        <div class="download-filter" id="download-filter">
+        <div class="download-filter is-off" id="download-filter">
           <div class="download-filter-head">
             <h3 data-i18n="dest.filterTitle">Download filter</h3>
-            <p class="hint" data-i18n="dest.filterHint">If ON, older files on Drive are skipped (0 downloaded).</p>
           </div>
-          <div id="fresh-filter-banner" class="fresh-filter-banner hidden" role="status"></div>
+          <div id="fresh-filter-banner" class="fresh-filter-banner" role="status"></div>
           <div class="pull-filter">
-            <label class="session-check">
+            <label class="filter-toggle">
               <input type="checkbox" id="fresh-only" />
+              <span class="filter-toggle-ui" aria-hidden="true"></span>
               <span data-i18n="dest.freshOnly">Only files newer than date below</span>
             </label>
             <label class="fresh-since-label"><span data-i18n="dest.from">From</span>
@@ -107,10 +100,22 @@
         </div>
       </section>
 
-      <section class="card actions">
-        <button type="button" id="btn-start" class="btn primary" disabled data-i18n="actions.downloadSelected">Download selected</button>
-        <button type="button" id="btn-cancel" class="btn secondary" disabled data-i18n="actions.cancel">Cancel</button>
+      <section class="card card-step actions-card">
+        <div class="step-label"><span class="step-num">3</span> <span data-i18n="actions.stepLabel">Download</span></div>
+        <div class="actions">
+          <button type="button" id="btn-start" class="btn primary btn-lg" disabled data-i18n="actions.downloadSelected">Download selected</button>
+          <button type="button" id="btn-cancel" class="btn secondary" disabled data-i18n="actions.cancel">Cancel</button>
+        </div>
       </section>
+
+      <details class="card card-collapsed">
+        <summary>
+          <span data-i18n="preview.title">File preview</span>
+          <button type="button" id="btn-preview" class="btn secondary tiny" disabled data-i18n="preview.show">Show files</button>
+        </summary>
+        <div id="preview-meta" class="muted" data-i18n="preview.hint">Select a session and click “Show files”.</div>
+        <div id="preview" class="preview hidden"></div>
+      </details>
 
       <section class="card">
         <h2 data-i18n="progress.title">Progress</h2>

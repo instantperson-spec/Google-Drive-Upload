@@ -28,6 +28,8 @@
   },
   "sessions": {
     "title": "Sesje na Drive",
+    "stepLabel": "Wybierz sesje",
+    "hintShort": "Zaznacz sesję → ustaw folder → Pobierz.",
     "hintHtml": "Pobierz → Sync → Wyślij link. Dogrywki klienta: alert <em>Out of sync</em> + <strong>Pobierz od klienta</strong> (FromClient/).",
     "loading": "Ładowanie…",
     "empty": "Brak folderów sesji.",
@@ -79,15 +81,18 @@
   },
   "dest": {
     "title": "Folder projektu (download = sync)",
+    "titleShort": "Gdzie pobierać",
+    "stepLabel": "Folder projektu",
+    "hintShort": "Tylko dysk zewnętrzny: <code>/Volumes/…</code>",
     "hintHtml": "Tylko <code>/Volumes/…</code>. Każda sesja trafia do <code>ten folder / Nazwa sesji/</code> — to jest też folder Sync.",
     "placeholder": "/Volumes/ENV/Projekty",
     "pick": "Wybierz folder…",
     "advanced": "Zaawansowane — filtr downloadu",
-    "filterTitle": "Filtr downloadu",
+    "filterTitle": "Opcjonalny filtr daty",
     "filterHint": "Gdy WŁĄCZONY, starsze pliki z Drive są pomijane — możesz dostać 0 pobranych mimo że pliki są.",
-    "freshOnly": "Tylko pliki nowsze niż data poniżej",
-    "filterOnBanner": "Filtr WŁĄCZONY — pobieram tylko pliki od {since}. Wyłącz, żeby ściągnąć całą sesję.",
-    "filterOffBanner": "Filtr WYŁĄCZONY — Pobierz ściąga wszystkie pliki sesji.",
+    "freshOnly": "Ogranicz pobieranie do plików po tej dacie",
+    "filterOnBanner": "WŁĄCZONY — tylko pliki od {since}. Wyłącz, by ściągnąć całą sesję.",
+    "filterOffBanner": "WYŁĄCZONY — Pobierz ściąga całą sesję (zalecane).",
     "from": "Od",
     "pickPrompt": "Wskaż folder bazowy na dysku zewnętrznym (download / sync)",
     "linkPrompt": "Folder projektu (ten sam co po Pobierz — download = sync)",
@@ -99,6 +104,7 @@
     "rejected": "Folder odrzucony"
   },
   "actions": {
+    "stepLabel": "Pobierz",
     "downloadSelected": "Pobierz zaznaczone",
     "cancel": "Anuluj"
   },

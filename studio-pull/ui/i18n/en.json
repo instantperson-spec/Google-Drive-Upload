@@ -28,6 +28,8 @@
   },
   "sessions": {
     "title": "Sessions on Drive",
+    "stepLabel": "Choose sessions",
+    "hintShort": "Check a session → set folder → Download.",
     "hintHtml": "Download → Sync → Send link. Client uploads: <em>Out of sync</em> alert + <strong>Pull from client</strong> (FromClient/).",
     "loading": "Loading…",
     "empty": "No session folders.",
@@ -79,15 +81,18 @@
   },
   "dest": {
     "title": "Project folder (download = sync)",
+    "titleShort": "Where to download",
+    "stepLabel": "Project folder",
+    "hintShort": "Only an external disk path: <code>/Volumes/…</code>",
     "hintHtml": "Only <code>/Volumes/…</code>. Each session goes to <code>this folder / Session name/</code> — that is also the Sync folder.",
     "placeholder": "/Volumes/ENV/Projects",
     "pick": "Choose folder…",
     "advanced": "Advanced — download filter",
-    "filterTitle": "Download filter",
+    "filterTitle": "Optional date filter",
     "filterHint": "If ON, older Drive files are skipped — you can get 0 downloaded even when files exist.",
-    "freshOnly": "Only files newer than the date below",
-    "filterOnBanner": "Filter ON — downloading only files from {since}. Turn off to get the full session.",
-    "filterOffBanner": "Filter OFF — Download pulls all files in the session.",
+    "freshOnly": "Limit download to files after this date",
+    "filterOnBanner": "ON — only files from {since}. Turn OFF for the full session.",
+    "filterOffBanner": "OFF — Download gets the whole session (recommended).",
     "from": "From",
     "pickPrompt": "Choose base folder on external disk (download / sync)",
     "linkPrompt": "Project folder (same as after Download — download = sync)",
@@ -99,6 +104,7 @@
     "rejected": "Folder rejected"
   },
   "actions": {
+    "stepLabel": "Download",
     "downloadSelected": "Download selected",
     "cancel": "Cancel"
   },
