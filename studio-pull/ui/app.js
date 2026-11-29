@@ -1389,7 +1389,32 @@
 
   const freshOnlyEl = $('fresh-only');
   const freshSinceEl = $('fresh-since');
+  const freshBannerEl = $('fresh-filter-banner');
+  const downloadFilterEl = $('download-filter');
   if (freshSinceEl && !freshSinceEl.value) freshSinceEl.value = defaultFreshSinceLocal();
+
+  function updateFreshFilterBanner() {
+    if (!freshBannerEl || !downloadFilterEl) return;
+    const on = Boolean(freshOnlyEl?.checked);
+    downloadFilterEl.classList.toggle('is-off', !on);
+    freshBannerEl.classList.remove('hidden');
+    if (on) {
+      const local = freshSinceEl?.value || defaultFreshSinceLocal();
+      let sinceLabel = local;
+      try {
+        sinceLabel = new Date(local).toLocaleString(localeTag());
+      } catch {
+        /* keep raw */
+      }
+      freshBannerEl.textContent = t('dest.filterOnBanner', { since: sinceLabel });
+    } else {
+      freshBannerEl.textContent = t('dest.filterOffBanner');
+    }
+  }
+
+  freshOnlyEl?.addEventListener('change', updateFreshFilterBanner);
+  freshSinceEl?.addEventListener('change', updateFreshFilterBanner);
+  updateFreshFilterBanner();
 
   async function startPull() {
     if (!selected.size || !destPath || running) return;
@@ -1994,6 +2019,7 @@
     loadSessions();
     loadTokens();
     if (!$('panel-clients').classList.contains('hidden')) loadClientsHub();
+    updateFreshFilterBanner();
     updateStartEnabled();
   });
 

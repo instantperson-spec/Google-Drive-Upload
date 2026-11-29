@@ -89,19 +89,22 @@
         </div>
         <p id="dest-error" class="error hidden"></p>
 
-        <details class="advanced-block">
-          <summary data-i18n="dest.advanced">Advanced — download filter</summary>
-          <p class="hint" data-i18n="dest.filterHint">Controls what Download pulls from Drive.</p>
+        <div class="download-filter" id="download-filter">
+          <div class="download-filter-head">
+            <h3 data-i18n="dest.filterTitle">Download filter</h3>
+            <p class="hint" data-i18n="dest.filterHint">If ON, older files on Drive are skipped (0 downloaded).</p>
+          </div>
+          <div id="fresh-filter-banner" class="fresh-filter-banner hidden" role="status"></div>
           <div class="pull-filter">
             <label class="session-check">
-              <input type="checkbox" id="fresh-only" checked />
-              <span data-i18n="dest.freshOnly">Only fresh files (from date below)</span>
+              <input type="checkbox" id="fresh-only" />
+              <span data-i18n="dest.freshOnly">Only files newer than date below</span>
             </label>
             <label class="fresh-since-label"><span data-i18n="dest.from">From</span>
               <input type="datetime-local" id="fresh-since" />
             </label>
           </div>
-        </details>
+        </div>
       </section>
 
       <section class="card actions">
